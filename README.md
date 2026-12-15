@@ -1,5 +1,7 @@
 # Sonrisa Clara Dental (demo)
 
+**🔗 Live demo / Demo en vivo: [sonrisa-clara-demo.netlify.app](https://sonrisa-clara-demo.netlify.app)** · Guía en español: [GUIA-ES.md](GUIA-ES.md)
+
 A bilingual (English / Spanish) website template for a small dental office. It is built to be resold and adapted to other clinics: dental, medical or aesthetic.
 
 **Sonrisa Clara Dental is a fictional business.** The doctors, phone number, reviews and hours are made up. Demo project by Linda Liu.

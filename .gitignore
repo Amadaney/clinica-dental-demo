@@ -18,3 +18,6 @@ dist/
 .claude/
 .taste-skill/
 shots/
+
+# Netlify CLI (local)
+.netlify/
