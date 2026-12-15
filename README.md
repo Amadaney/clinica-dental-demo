@@ -29,7 +29,7 @@ Screenshots taken with the browser built into the Claude desktop app, at 1440×9
 
 ## How to run it
 
-Requires Node 20 or newer.
+Requires Node 22.23 or newer (Astro 7).
 
 ```bash
 npm install
