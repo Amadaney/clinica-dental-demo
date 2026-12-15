@@ -1,0 +1,18 @@
+{
+  "name": "clinica-dental-demo",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual dental office website template (demo by Linda Liu)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@fontsource-variable/red-hat-display": "^5.3.1",
+    "@fontsource-variable/red-hat-text": "^5.3.1",
+    "astro": "^7.5.1"
+  }
+}
