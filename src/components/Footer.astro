@@ -1,0 +1,48 @@
+---
+// Pie de página: marca, aviso de demo y créditos de fotos y mapa.
+import credits from '../data/photo-credits.json';
+import { clinic } from '../data/clinic';
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = content[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <p class="footer__name">{clinic.name}</p>
+        <p class="footer__tagline">{t.footer.tagline}</p>
+      </div>
+      <ul class="footer__links" role="list">
+        <li><a href="#services">{t.nav.services}</a></li>
+        <li><a href="#appointment">{t.nav.book}</a></li>
+        <li><a href="#visit">{t.nav.visit}</a></li>
+        <li><a href={clinic.phoneHref}>{clinic.phoneDisplay}</a></li>
+      </ul>
+    </div>
+    <p class="footer__demo">{t.footer.demo}</p>
+    <div class="footer__legal">
+      <p>© {year} {clinic.name}</p>
+      <details class="credits">
+        <summary>{t.footer.credits}</summary>
+        <ul role="list">
+          {
+            credits.map((c) => (
+              <li>
+                <a href={c.page} rel="noopener">{c.title.replace(/\.jpe?g$/i, '')}</a> {t.footer.by} {c.author},{' '}
+                <a href={c.licenseUrl} rel="noopener license">{c.license}</a>
+              </li>
+            ))
+          }
+          <li>{t.footer.mapCredit}</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</footer>
