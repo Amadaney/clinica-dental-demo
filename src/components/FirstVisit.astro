@@ -1,0 +1,40 @@
+---
+// Primera visita: una foto que "se revela" al entrar en pantalla y 4 pasos numerados.
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const t = content[Astro.props.lang].firstVisit;
+---
+
+<section class="section section--alt" id="first-visit" aria-labelledby="first-visit-title">
+  <div class="wrap split">
+    <div class="split__photo" data-develop>
+      <img
+        src="/img/first-visit-1200.jpg"
+        srcset="/img/first-visit-640.jpg 640w, /img/first-visit-1200.jpg 1200w"
+        sizes="(max-width: 1023px) 100vw, 620px"
+        width="1200"
+        height="800"
+        alt={t.alt}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="split__text">
+      <h2 id="first-visit-title">{t.title}</h2>
+      <p class="section-lead">{t.lead}</p>
+      <ol class="steps">
+        {
+          t.steps.map((s) => (
+            <li>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
