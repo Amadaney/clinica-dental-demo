@@ -16,7 +16,7 @@ export const clinic = {
   country: 'US',
   timeZone: 'America/Chicago',
   // Recuadro del mapa de OpenStreetMap (oeste, sur, este, norte). Muestra la zona, no una puerta.
-  mapBbox: [-95.4105, 29.7365, -95.3835, 29.7525] as const,
+  mapBbox: [-95.4035, 29.7405, -95.3875, 29.7495] as const,
   // Horario en formato 24 h para los datos estructurados (schema.org).
   hours: [
     { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '08:00', closes: '18:00' },
