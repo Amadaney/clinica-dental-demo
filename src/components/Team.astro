@@ -1,0 +1,29 @@
+---
+// Equipo ficticio. Sin fotos de personas reales: se usan iniciales en un círculo.
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const t = content[Astro.props.lang].team;
+---
+
+<section class="section" id="team" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="team-title">{t.title} <span class="muted">{t.muted}</span></h2>
+    </div>
+    <ul class="people" role="list">
+      {
+        t.people.map((p) => (
+          <li class="person">
+            <span class="person__initials" aria-hidden="true">{p.initials}</span>
+            <h3>{p.name}</h3>
+            <p class="person__role">{p.role}</p>
+            <p class="person__note">{p.note}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

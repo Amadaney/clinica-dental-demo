@@ -1,0 +1,44 @@
+---
+// Horario, dirección, teléfono y mapa de OpenStreetMap (muestra la zona, no una puerta real).
+import { clinic, mapEmbedUrl, mapSearchUrl } from '../data/clinic';
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const t = content[Astro.props.lang].visit;
+---
+
+<section class="section" id="visit" aria-labelledby="visit-title">
+  <div class="wrap split">
+    <div class="split__text">
+      <h2 id="visit-title">{t.title}</h2>
+      <p class="section-lead">{t.lead}</p>
+      <dl class="info">
+        <div>
+          <dt>{t.addressLabel}</dt>
+          <dd>{clinic.street}, {clinic.district}<br />{clinic.city}, {clinic.region}</dd>
+        </div>
+        <div>
+          <dt>{t.phoneLabel}</dt>
+          <dd><a href={clinic.phoneHref}>{clinic.phoneDisplay}</a></dd>
+        </div>
+      </dl>
+      <h3 class="hours-title">{t.hoursLabel}</h3>
+      <dl class="hours">
+        {
+          t.days.map((d, i) => (
+            <div>
+              <dt>{d}</dt>
+              <dd>{t.times[i]}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <a class="btn btn--secondary" href={mapSearchUrl()} target="_blank" rel="noopener">{t.directions}</a>
+    </div>
+    <div class="map">
+      <iframe src={mapEmbedUrl()} title={t.mapTitle} loading="lazy" referrerpolicy="no-referrer"></iframe>
+    </div>
+  </div>
+</section>

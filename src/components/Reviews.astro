@@ -1,0 +1,31 @@
+---
+// Reseñas de EJEMPLO, marcadas como tal en pantalla. Para un cliente real, usar reseñas reales con permiso.
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const t = content[Astro.props.lang].reviews;
+---
+
+<section class="section" id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="reviews-title">{t.title}</h2>
+      <p class="demo-tag">{t.tag}</p>
+    </div>
+    <ul class="reviews" role="list">
+      {
+        t.items.map((r) => (
+          <li class="review">
+            <p class="review__stars" role="img" aria-label={t.starsLabel}>★★★★★</p>
+            <blockquote>
+              <p>“{r.quote}”</p>
+            </blockquote>
+            <p class="review__name">{r.name}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

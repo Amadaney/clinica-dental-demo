@@ -1,0 +1,42 @@
+---
+// Servicios en tarjetas: foto, título y una o dos frases.
+import { content, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const t = content[Astro.props.lang].services;
+---
+
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="services-title">{t.title} <span class="muted">{t.muted}</span></h2>
+      <p class="section-lead">{t.lead}</p>
+    </div>
+    <ul class="cards" role="list">
+      {
+        t.items.map((s) => (
+          <li class="card">
+            <div class="card__photo">
+              <img
+                src={`/img/${s.id}-640.jpg`}
+                srcset={`/img/${s.id}-640.jpg 640w, /img/${s.id}-1200.jpg 1200w`}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 300px"
+                width="640"
+                height="427"
+                alt={s.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="card__body">
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
